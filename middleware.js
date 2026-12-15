@@ -23,13 +23,13 @@ export async function middleware(request) {
 
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims);
-  const isLogin = request.nextUrl.pathname.startsWith("/login");
-  if (!signedIn && !isLogin) {
+  const isPublicAuthRoute = request.nextUrl.pathname.startsWith("/login") || request.nextUrl.pathname.startsWith("/auth/callback");
+  if (!signedIn && !isPublicAuthRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }
-  if (signedIn && isLogin) {
+  if (signedIn && request.nextUrl.pathname.startsWith("/login")) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
