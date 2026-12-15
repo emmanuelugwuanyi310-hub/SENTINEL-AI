@@ -35,4 +35,4 @@ Optional settings: `WORKER_POLL_SECONDS` (1–60, default 5), `WORKER_BATCH_SIZE
 - Monitor worker logs and queue age.
 - Stop the worker immediately if its service credential is exposed.
 - Do not add network-capable task handlers until scope enforcement, written authorization checks, outbound allowlists, isolation, rate limits, evidence handling and human approval are implemented and tested.
-- The dashboard does not yet enqueue these job types; this commit establishes the durable queue and worker foundation. The next integration step is an authenticated enqueue UI/API and a separately hosted worker.
+- The AI agents workspace now provides an authenticated enqueue interface for both task types. It lists recent jobs for the selected project and supports manual status refresh. The dashboard does not execute jobs itself: a separately hosted worker must be running with the private service-role credential before queued jobs will progress.
