@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import AssetWorkspace from "./assets/AssetWorkspace";
 import AssessmentWorkspace from "./assessments/AssessmentWorkspace";
+import WorkQueue from "./agents/WorkQueue";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, Bot, Bug,
   ChevronDown, ChevronRight, CircleHelp, Command, Database, FileCode2,
@@ -148,7 +149,7 @@ export default function Home() {
 
           {active === "Reports" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Reports library</h3><p>Assessment summaries, evidence and remediation guidance.</p></div></div><EmptyState icon={FileText} title="No reports generated" detail="Reports will be available after assessment records and evidence storage are connected."/></section>}
 
-          {active === "AI agents" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Specialist agents</h3><p>Agent roles are mapped. Runtime orchestration and model providers are not connected.</p></div><span className="soft-tag">PLANNED</span></div><div className="agent-grid">{agents.map(a=>{const Icon=a.icon;return <div className="agent-card" key={a.name}><div className="agent-mini-icon"><Icon size={18}/></div><h4>{a.name}</h4><p>{a.detail}</p><span className="status-off">{a.status}</span></div>;})}</div><div className="integration-note"><Bot size={17}/><div><b>Model connections</b><p>Provider keys must be stored server-side. No API key is requested or exposed in this dashboard.</p></div></div></section>}
+          {active === "AI agents" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Specialist agents</h3><p>Agent roles are mapped. Runtime orchestration and model providers are not connected.</p></div><span className="soft-tag">PLANNED</span></div><div className="agent-grid">{agents.map(a=>{const Icon=a.icon;return <div className="agent-card" key={a.name}><div className="agent-mini-icon"><Icon size={18}/></div><h4>{a.name}</h4><p>{a.detail}</p><span className="status-off">{a.status}</span></div>;})}</div><div className="integration-note"><Bot size={17}/><div><b>Model connections</b><p>Provider keys must be stored server-side. No API key is requested or exposed in this dashboard.</p></div></div><WorkQueue /></section>}
 
           {active === "Code analysis" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Source code review</h3><p>Plan static analysis for repositories you own or are authorized to review.</p></div><span className="soft-tag">ENGINE NOT CONNECTED</span></div><EmptyState icon={FileCode2} title="Analysis engine not connected" detail="The next implementation step is a safe repository intake and static analysis pipeline."/></section>}
 
