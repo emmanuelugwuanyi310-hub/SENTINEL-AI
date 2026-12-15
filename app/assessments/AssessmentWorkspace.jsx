@@ -38,7 +38,7 @@ export default function AssessmentWorkspace() {
     event.preventDefault();
     setMessage("");
     if (!projectId) return setMessage("Create a project in Assets before requesting an assessment.");
-    const allowedTargets = targets.split(/[\\n,]/).map(v => v.trim()).filter(Boolean);
+    const allowedTargets = targets.split(/[\n,]+/).map(v => v.trim()).filter(Boolean);
     if (!allowedTargets.length) return setMessage("Enter at least one exact authorized target.");
     if (basis === "written_permission" && !evidence.trim()) return setMessage("Add a short note describing the written permission.");
     if (!authorized) return setMessage("Confirm that you own these targets or have written permission.");
