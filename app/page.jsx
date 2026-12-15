@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AssetWorkspace from "./assets/AssetWorkspace";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, Bot, Bug,
   ChevronDown, ChevronRight, CircleHelp, Command, Database, FileCode2,
@@ -102,7 +103,7 @@ export default function Home() {
         <div className="sidebar-bottom">
           <div className="guard-card"><div className="guard-icon"><LockKeyhole size={16}/></div><div><b>Guardrails enabled</b><small>Authorization-first workspace</small></div><span className="guard-dot"/></div>
           <button className="nav-item" onClick={() => navigate("Settings")}><Settings2 size={17}/><span>Settings</span></button>
-          <div className="operator-row"><div className="operator-avatar">E</div><div><b>Operator</b><small>Local workspace</small></div><button aria-label="Help"><CircleHelp size={16}/></button></div>
+          <div className="operator-row"><div className="operator-avatar">E</div><div><b>Operator</b><small>Signed-in workspace</small></div><form action="/auth/signout" method="post"><button aria-label="Sign out" title="Sign out"><LockKeyhole size={16}/></button></form></div>
         </div>
       </aside>
 
@@ -140,7 +141,7 @@ export default function Home() {
 
           {active === "Assessments" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Assessment workspace</h3><p>Create a scoped request for an asset you own or have permission to assess.</p></div><button className="button button-primary" onClick={() => setShowForm(v=>!v)}><Plus size={15}/> {showForm ? "Close form" : "New assessment"}</button></div>{showForm ? <form className="assessment-form" onSubmit={submitAssessment}><div className="form-grid"><label>ASSESSMENT NAME OR TARGET<input value={target} onChange={e=>setTarget(e.target.value)} placeholder="e.g. My business website or project name"/></label><label>EXACT AUTHORIZED SCOPE<input value={scope} onChange={e=>setScope(e.target.value)} placeholder="e.g. https://example.com and /api/v1"/></label></div><label className="authorization-check"><input type="checkbox" checked={authorized} onChange={e=>setAuthorized(e.target.checked)}/> I own these assets or have explicit written permission to assess them.</label><div className="form-warning"><ShieldAlert size={16}/><span>Only list assets covered by your permission. This preview does not submit, store or scan the target.</span></div><button className="button button-primary" type="submit"><ShieldCheck size={15}/> Validate request details</button>{notice && <div className="inline-notice">{notice}</div>}</form> : <EmptyState icon={Radar} title="No assessments yet" detail="Create an assessment request to define a target and its authorized scope."/>}</section>}
 
-          {active === "Assets" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Asset inventory</h3><p>Keep authorized domains, applications and APIs organized.</p></div><span className="soft-tag">NOT CONNECTED</span></div><EmptyState icon={Globe2} title="No assets registered" detail="Asset records will appear here after the database and ownership workflow are implemented."/></section>}
+          {active === "Assets" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Projects & asset inventory</h3><p>Projects are saved to your private SENTINEL workspace.</p></div><span className="soft-tag">SUPABASE CONNECTED</span></div><AssetWorkspace /></section>}
 
           {active === "Findings" && <section className="surface-card page-surface"><div className="surface-heading"><div><h3>Security findings</h3><p>Only evidence-backed issues should appear in this queue.</p></div><span className="soft-tag">0 LOADED</span></div><EmptyState icon={Bug} title="No findings to review" detail="Connect an analysis workflow to collect, validate and prioritize findings."/></section>}
 
