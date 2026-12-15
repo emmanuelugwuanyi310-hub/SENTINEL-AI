@@ -16,7 +16,7 @@ export default function LoginPage() {
     setBusy(true);
     setMessage("");
     const result = mode === "signup"
-      ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
+      ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/auth/callback" } })
       : await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (result.error) return setMessage(result.error.message);
